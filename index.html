@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AVLC · Final do zero</title>
+<style>
+:root{--bg:#fbfaf7;--card:#fff;--ink:#1d1d1f;--mut:#6b6b70;--line:#e4e1da;--acc:#b4232f;--acc2:#2456a6;--ok:#1d7a46;--warn:#a86400;--soft:#f3f0ea}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#1d1d1f;color:#fff;padding:18px 24px}
+header h1{margin:0;font-size:22px}
+header p{margin:4px 0 0;color:#c9c9cf;font-size:14px}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:4px;padding:8px 12px}
+nav button{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;color:var(--ink)}
+nav button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+nav button .ck{margin-left:4px;color:var(--ok)}
+nav button.on .ck{color:#fff}
+main{max-width:980px;margin:0 auto;padding:20px 18px 80px}
+section{display:none}
+section.on{display:block}
+h2{font-size:26px;margin:8px 0 4px}
+h3{font-size:19px;margin:28px 0 8px;padding-top:8px;border-top:1px solid var(--line)}
+h4{margin:18px 0 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:12px 0}
+.tip{border-left:4px solid var(--acc2);background:#eef3fb}
+.trap{border-left:4px solid var(--acc);background:#fbefef}
+.okc{border-left:4px solid var(--ok);background:#edf7f1}
+.prova{border-left:4px solid var(--warn);background:#fdf6ea}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:999px;background:var(--soft);border:1px solid var(--line);color:var(--mut);margin-right:4px}
+details{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 14px;margin:8px 0}
+details summary{cursor:pointer;font-weight:600}
+details[open] summary{margin-bottom:6px}
+details.ans summary{color:var(--ok)}
+.mx{display:inline-flex;align-items:center;vertical-align:middle;margin:2px 3px}
+.mx table{border-collapse:collapse;border-left:2px solid var(--ink);border-right:2px solid var(--ink);border-radius:5px;padding:0 2px}
+.mx td{padding:1px 7px;text-align:center;font-variant-numeric:tabular-nums;font-family:"SF Mono",Menlo,monospace;font-size:14px}
+.mx td.bar{border-left:1.5px solid var(--mut)}
+.mx td.hl{background:#fde68a;border-radius:4px}
+code,.mono{font-family:"SF Mono",Menlo,monospace;font-size:14px}
+.step{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0}
+.op{font-family:"SF Mono",Menlo,monospace;font-size:13px;background:var(--soft);border:1px solid var(--line);padding:2px 8px;border-radius:6px;min-width:190px}
+.sim{background:#f7f9fd;border:1px solid #cfdcf2;border-radius:12px;padding:14px 18px;margin:14px 0}
+.sim h4{margin-top:0;color:var(--acc2)}
+.sim textarea,.sim input{font-family:"SF Mono",Menlo,monospace;font-size:14px;border:1px solid #c5cfdf;border-radius:8px;padding:6px 8px}
+.sim textarea{width:100%;max-width:360px;height:90px}
+.sim button{background:var(--acc2);color:#fff;border:0;border-radius:8px;padding:7px 14px;font-size:14px;cursor:pointer;margin:4px 4px 4px 0}
+.sim button.sec{background:#fff;color:var(--acc2);border:1px solid var(--acc2)}
+.out{margin-top:10px}
+.err{color:var(--acc);font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){.grid2{grid-template-columns:1fr}}
+svg{background:#fff;border:1px solid var(--line);border-radius:10px;max-width:100%}
+table.t{border-collapse:collapse;width:100%;font-size:15px}
+table.t th,table.t td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+table.t th{background:var(--soft)}
+.vid{display:flex;gap:12px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.vid .st{width:22px;color:var(--warn);font-weight:700}
+.vid a{font-weight:600;color:var(--acc2);text-decoration:none}
+.vid small{color:var(--mut);display:block}
+.done-row{display:flex;align-items:center;gap:8px;margin:24px 0 0;padding:12px;background:var(--soft);border-radius:10px}
+kbd{background:var(--soft);border:1px solid var(--line);border-radius:4px;padding:0 5px;font-size:13px}
+.big{font-size:18px}
+.vf li{margin:6px 0}
+</style>
+</head>
+<body>
+<header>
+  <h1>AVLC (CIN0138) · Prova final do zero</h1>
+  <p>Quinta, 10/12 · 5 assuntos escolhidos pela turma · tudo na notação do Prof. Pedro Manhães · as respostas dos exercícios e os simuladores usam o mesmo motor, conferido com os gabaritos oficiais do EE1 e do EE2.</p>
+</header>
+<nav id="nav"></nav>
+<main>
+
+<!-- ================= INÍCIO ================= -->
+<section id="inicio" data-t="Início">
+<h2>Como usar este curso</h2>
+<p>Cada módulo segue a mesma receita: <b>explicação do zero → desenho → questão de prova resolvida do jeito do professor → simulador para inventar exercícios → exercícios com resposta escondida</b>. Faz na ordem. Antes de cada módulo, assiste aos vídeos marcados com ★ na aba 🎬 Vídeos. Eles estão no mesmo assunto e na mesma notação.</p>
+
+<div class="card prova">
+<b>O que cai (comentário do Davi no Classroom, o professor respondeu "Combinado"):</b>
+<ol>
+<li>Geometria das equações lineares I</li>
+<li>Eliminação de Gauss</li>
+<li>Propriedades elementares das matrizes I (produtos de matrizes)</li>
+<li>Determinantes I</li>
+<li>Transformações lineares. O comentário não diz se é só a aula 10 ou a 10 e a 11, então o módulo cobre as duas.</li>
+</ol>
+O EE1 e o EE2 tiveram <b>5 questões de 2 pontos em 100 minutos, uma por assunto</b>, sempre com uma historinha (rede, sinais, imagem) e itens a), b), c). <b>É provável que a final siga esse formato, mas ninguém confirmou.</b> No EE2 ele pediu só as respostas finais na prova, com as contas numa folha de borrão.
+</div>
+
+<h3>Ordem recomendada</h3>
+<table class="t">
+<tr><th>Quando</th><th>O que fazer</th><th>Tempo</th></tr>
+<tr><td>Terça à noite</td><td><b>0 · Base</b> (vetores, combinação linear, matriz vezes vetor) e <b>1 · Geometria</b>. Os dois juntos são o alicerce do resto.</td><td>~2h</td></tr>
+<tr><td>Quarta de manhã</td><td><b>2 · Gauss</b>: refaz a questão resolvida sem olhar e depois os 4 exercícios.</td><td>~2h30</td></tr>
+<tr><td>Quarta à tarde</td><td><b>4 · Determinante</b>, que reaproveita o Gauss. Depois <b>3 · Produtos</b>.</td><td>~3h</td></tr>
+<tr><td>Quarta à noite</td><td><b>5 · Transformações lineares</b>, que usa produto de matrizes e Gauss.</td><td>~2h</td></tr>
+<tr><td>Quinta de manhã</td><td><b>📝 Simulado</b> com cronômetro de 100 min, sem consultar. Corrige pela resposta escondida.</td><td>~2h30</td></tr>
+<tr><td>Quinta à tarde</td><td>Refaz só o que errou e lê a <b>🧠 Cola mental</b>. Nada de conteúdo novo depois das 16h.</td><td>~1h30</td></tr>
+</table>
+<p>Marca "✓ terminei este módulo" no fim de cada aba. O progresso fica salvo neste navegador.</p>
+
+<div class="card tip"><b>Dica de prova:</b> as questões são mecânicas. Quem sabe a receita de cada tipo (escalonar, multiplicar, determinante pelos pivôs, montar a matriz de T) tira nota alta, mesmo sem dominar a teoria. Prioriza a receita e treina até ficar automático.</div>
+</section>
+
+<!-- ================= 0 BASE ================= -->
+<section id="base" data-t="0 · Base">
+<h2>0 · O mínimo que tu precisa antes de tudo</h2>
+
+<h3>Vetor</h3>
+<p>Um vetor de ℝ² é uma lista de 2 números escrita <b>em pé</b> (vetor-coluna). O professor escreve deitado com um T de "transposto" pra economizar espaço: <span class="mono">x = (x₁, x₂)ᵀ</span> é a mesma coisa que <span class="mx" data-m="x₁;x₂"></span>.</p>
+<p>Desenho: a seta que sai da origem e vai até o ponto (x₁, x₂). O professor separa duas coisas: <b>E²</b>, o plano formado por <i>pontos</i>, e <b>ℝ²</b>, os <i>vetores</i>. Uma reta de uma equação é um conjunto de pontos de E². Já x, u e v são vetores de ℝ².</p>
+<ul>
+<li><b>Soma:</b> soma coordenada por coordenada. (1, 3)ᵀ + (2, −1)ᵀ = (3, 2)ᵀ.</li>
+<li><b>Vezes um número:</b> 3·(1, 2)ᵀ = (3, 6)ᵀ. A seta estica; se o número for negativo, ela vira de sentido.</li>
+<li><b>Combinação linear</b> de u e v é qualquer <span class="mono">c·u + d·v</span>, com c e d números. <b>É a ideia mais importante do curso inteiro.</b></li>
+<li><b>Produto escalar:</b> u·v = u₁v₁ + u₂v₂ (+ u₃v₃ …). Exemplo: (1, 2)·(3, 4) = 3 + 8 = 11.</li>
+</ul>
+
+<h3>Matriz</h3>
+<p>Uma matriz <b>m×n</b> tem <b>m linhas e n colunas</b>, nessa ordem (lembra "Linhas antes de Colunas", como em LC). A entrada a<sub>ij</sub> fica na linha i e na coluna j.</p>
+
+<h3>Matriz vezes vetor: dois jeitos (os dois caem!)</h3>
+<p>Com A = <span class="mx" data-m="2 -1; -1 2"></span> e x = (1, 2)ᵀ:</p>
+<div class="grid2">
+<div class="card"><b>Por linhas</b> (produto escalar de cada linha com x):<br>
+linha 1: 2·1 + (−1)·2 = 0<br>linha 2: (−1)·1 + 2·2 = 3<br>→ Ax = (0, 3)ᵀ</div>
+<div class="card"><b>Por colunas</b> (combinação das colunas com os pesos de x):<br>
+Ax = <b>1</b>·<span class="mx" data-m="2;-1"></span> + <b>2</b>·<span class="mx" data-m="-1;2"></span> = <span class="mx" data-m="0;3"></span></div>
+</div>
+<div class="card okc"><b>A frase-chave:</b> <span class="big">Ax é uma combinação linear das colunas de A.</span> Resolver Ax = b é perguntar: <i>com que pesos eu combino as colunas de A para obter b?</i> Essa frase aparece no módulo 1, no 3 e no 5.</div>
+
+<h3>Exercícios</h3>
+<details><summary>B1. Calcula 2·(1, 3)ᵀ + (−1)·(2, 1)ᵀ.</summary><details class="ans"><summary>Resposta</summary>(2, 6)ᵀ + (−2, −1)ᵀ = <b>(0, 5)ᵀ</b></details></details>
+<details><summary>B2. Calcula <span class="mx" data-m="1 2; 3 -1"></span>·(2, 1)ᵀ pelos dois jeitos.</summary><details class="ans"><summary>Resposta</summary>Por linhas: 1·2 + 2·1 = 4; 3·2 + (−1)·1 = 5. Por colunas: 2·(1, 3)ᵀ + 1·(2, −1)ᵀ = (4, 5)ᵀ. <b>Ax = (4, 5)ᵀ</b>.</details></details>
+<details><summary>B3. Uma matriz 3×2 tem quantas linhas? E pode multiplicar um vetor de ℝ² ou de ℝ³?</summary><details class="ans"><summary>Resposta</summary>3 linhas e 2 colunas. Multiplica vetores de <b>ℝ²</b> (um peso para cada coluna) e o resultado está em <b>ℝ³</b> (um número por linha).</details></details>
+<div class="done-row"><label><input type="checkbox" class="donebox" data-k="base"> ✓ terminei este módulo</label></div>
+</section>
+
+<!-- ================= 1 GEOMETRIA ================= -->
+<section id="geo" data-t="1 · Geometria">
+<h2>1 · Geometria das equações lineares I</h2>
+<p><span class="tag">aula 1</span><span class="tag">MP1</span><span class="tag">EE1 Q1c</span> Um mesmo sistema pode ser olhado de <b>dois jeitos</b>. O professor cobra os dois.</p>
+
+<h3>Exemplo guia</h3>
+<p class="big">2x − y = 0 &nbsp;&nbsp; e &nbsp;&nbsp; −x + 2y = 3</p>
+<div class="grid2">
+<div class="card"><b>Imagem das linhas</b> (uma equação de cada vez)<br>
+Cada equação com 2 incógnitas é uma <b>reta</b> de E². A solução é o <b>ponto onde as retas se cruzam</b>: (1, 2), porque 2·1 − 2 = 0 e −1 + 4 = 3.</div>
+<div class="card"><b>Imagem das colunas</b> (o sistema inteiro de uma vez)<br>
+x·<span class="mx" data-m="2;-1"></span> + y·<span class="mx" data-m="-1;2"></span> = <span class="mx" data-m="0;3"></span><br>
+Pergunta: que combinação das colunas dá b? Resposta: x = 1, y = 2.</div>
+</div>
+<svg id="geoFig" width="900" height="330" viewBox="0 0 900 330"></svg>
+
+<h3>Os 3 casos possíveis (2 equações, 2 incógnitas)</h3>
+<table class="t">
+<tr><th>Retas (linhas)</th><th>Colunas</th><th>Soluções</th><th>Como reconhecer</th></tr>
+<tr><td>Concorrentes (inclinações diferentes)</td><td>colunas não são múltiplas uma da outra</td><td><b>exatamente 1</b></td><td>coeficientes de x e y não proporcionais</td></tr>
+<tr><td>Paralelas distintas</td><td>colunas múltiplas e b fora da reta delas</td><td><b>nenhuma</b></td><td>coeficientes proporcionais, lado direito não</td></tr>
+<tr><td>Coincidentes (a mesma reta)</td><td>colunas múltiplas e b na reta delas</td><td><b>infinitas</b></td><td>a equação inteira é múltipla da outra</td></tr>
+</table>
+<p>Exemplo: 2x + 4y = 6 e x + 2y = 3 são a mesma reta (infinitas soluções). Com 2x + 4y = 6 e x + 2y = 4, as retas são paralelas (nenhuma solução).</p>
+<p><b>Em 3D (MP1 III):</b> com 3 incógnitas, cada equação é um <b>plano</b> de E³. Uma equação sozinha tem infinitas soluções (um plano inteiro). Dois planos que se cortam dão uma <b>reta</b>, e três planos "em posição geral" dão um <b>ponto</b>.</p>
+<p><b>Em ℝᵈ (MP1 IV):</b> uma única equação x₁ + … + x_d = T tem infinitas soluções (com d ≥ 2).</p>
+
+<div class="card trap"><b>Pegadinhas das MPs:</b>
+<ul>
+<li>Um ponto que satisfaz <b>só uma</b> equação NÃO é solução do sistema. Ele precisa satisfazer <b>todas</b> (MP1 I.2, F).</li>
+<li>Uma equação sozinha, como 2x + y = 8, tem <b>infinitos</b> pares solução, porque é uma reta inteira (MP1 I.4, F).</li>
+<li>"Têm a mesma direção porque os dois apontam pro primeiro quadrante" é F. Mesma direção quer dizer que um é <b>múltiplo</b> do outro (MP1 II.4).</li>
+<li>Se u e v não são múltiplos um do outro, <b>todo</b> alvo w de ℝ² é alcançado com um <b>único</b> par (x, y) (MP1 II.5, V).</li>
+<li>Trocar z = 2 por 2z = 4 <b>não muda</b> as soluções, porque é a mesma equação multiplicada por 2 (MP1 III.4, F).</li>
+</ul></div>
+
+<h3>Questão de prova resolvida (MP1, Exercício II)</h3>
+<div class="card prova">
+<p>Um robô tem dois comandos: u = (2, 1)ᵀ e v = (1, 2)ᵀ. Ele quer atingir b = (5, 4)ᵀ com x·u + y·v = b.</p>
+<p><b>Montar o sistema (imagem das colunas → linhas):</b> x·(2, 1) + y·(1, 2) = (5, 4) ⇒ <b>2x + y = 5</b> e <b>x + 2y = 4</b>.</p>
+<p><b>Resolver:</b> da 1ª, y = 5 − 2x. Na 2ª: x + 10 − 4x = 4 ⇒ x = 2, y = 1.</p>
+<p><b>Itens V/F:</b> "x = 2, y = 1 levam a b": <b>V</b> (2·(2, 1) + 1·(1, 2) = (5, 4)). "x = 1, y = 2 também levam": <b>F</b> (dá (4, 5)). "u e v têm a mesma direção": <b>F</b>. "Para todo alvo existe um único par": <b>V</b>, porque u e v não são múltiplos.</p>
+</div>
+
+<div class="sim">
+<h4>🧪 Simulador: duas retas</h4>
+<p>Digita o sistema a·x + b·y = c, d·x + e·y = f. O simulador desenha as retas e as colunas e diz o caso.</p>
+<div id="geoSim">
+<input id="g_a" size="3" value="2"> x + <input id="g_b" size="3" value="1"> y = <input id="g_c" size="3" value="5"><br>
+<input id="g_d" size="3" value="1"> x + <input id="g_e" size="3" value="2"> y = <input id="g_f" size="3" value="4"><br>
+<button onclick="geoRun()">Desenhar</button>
+<div class="out" id="g_out"></div>
+<svg id="geoSimFig" width="900" height="330" viewBox="0 0 900 330"></svg>
+</div>
+</div>
+
+<h3>Exercícios</h3>
+<details><summary>G1. Resolve x + y = 5, x − y = 1. Depois escreve a mesma resposta na imagem das colunas.</summary><details class="ans"><summary>Resposta</summary>Somando as equações: 2x = 6 ⇒ x = 3, y = 2. Colunas: <b>3</b>·(1, 1)ᵀ + <b>2</b>·(1, −1)ᵀ = (5, 1)ᵀ.</details></details>
+<details><summary>G2. Classifica: (a) 2x + 4y = 6, x + 2y = 3 · (b) 2x + 4y = 6, x + 2y = 4 · (c) x + 2y = 3, 3x − y = 2</summary><details class="ans"><summary>Resposta</summary>(a) <b>infinitas</b>: a 1ª é o dobro da 2ª, a mesma reta. (b) <b>nenhuma</b>: retas paralelas (x + 2y não pode ser 3 e 4 ao mesmo tempo). (c) <b>única</b>, (1, 1).</details></details>
+<details><summary>G3. O vetor b = (4, 7)ᵀ é combinação linear de u = (1, 2)ᵀ e v = (2, 3)ᵀ? Com que pesos?</summary><details class="ans"><summary>Resposta</summary>x + 2y = 4 e 2x + 3y = 7 ⇒ x = 2, y = 1. Sim: <b>b = 2u + v</b>.</details></details>
+<details><summary>G4. Os planos x + y + z = 3, x − y = 0 e z = 1 se cortam em quê?</summary><details class="ans"><summary>Resposta</summary>z = 1, x = y ⇒ 2x + 1 = 3 ⇒ x = 1. Um <b>ponto</b>: (1, 1, 1)ᵀ.</details></details>
+<details><summary>G5. Para que valor de k o sistema x + ky = 2, 2x + 4y = 5 não tem solução?</summary><details class="ans"><summary>Resposta</summary>Com k = 2, a 1ª vira x + 2y = 2, ou seja, 2x + 4y = 4, mas a 2ª diz 2x + 4y = 5: paralelas. <b>k = 2</b>. (Com 2x + 4y = 4 no lugar da 2ª, seriam infinitas.)</details></details>
+<details><summary>G6 (V ou F). "Se as duas retas têm inclinações diferentes, o sistema tem exatamente uma solução."</summary><details class="ans"><summary>Resposta</summary><b>V</b> (é a MP1 I.5): retas não paralelas se cruzam em um único ponto.</details></details>
+<div class="done-row"><label><input type="checkbox" class="donebox" data-k="geo"> ✓ terminei este módulo</label></div>
+</section>
+
+<!-- ================= 2 GAUSS ================= -->
+<section id="gauss" data-t="2 · Gauss">
+<h2>2 · Eliminação de Gauss</h2>
+<p><span class="tag">aula 3</span><span class="tag">MP3</span><span class="tag">EE1 Q1</span> É o algoritmo que resolve qualquer sistema. Também é usado no determinante e no núcleo (módulos 4 e 5), então vale ouro.</p>
+
+<h3>Passo 1: a matriz aumentada [A | b]</h3>
+<p>Escreve só os números: uma linha por equação, uma coluna por incógnita e, depois da barra, o lado direito.</p>
+<p>x + y + z = 6, 2x + 3y + z = 11, x + 2y + 3z = 14 &nbsp;→&nbsp; <span class="mx" data-m="1 1 1 6; 2 3 1 11; 1 2 3 14" data-aug="3"></span></p>
+
+<h3>Passo 2: as operações permitidas (notação do professor)</h3>
+<ul>
+<li><b>Trocar</b> duas linhas: <code>Li ↔ Lj</code></li>
+<li><b>Multiplicar</b> uma linha por λ ≠ 0: <code>Li ← λ·Li</code></li>
+<li><b>Subtrair</b> de uma linha um múltiplo de outra: <code>Li ← Li − ℓ·Lj</code>. É a operação principal.</li>
+</ul>
+<p>Nenhuma dessas operações muda as soluções: o sistema novo é <b>equivalente</b> ao antigo. Elas valem para a <b>linha inteira, inclusive o número depois da barra</b>.</p>
+
+<h3>Passo 3: a receita</h3>
+<ol>
+<li>O <b>pivô</b> é a primeira entrada não nula da linha de cima, na coluna atual.</li>
+<li>Para cada linha abaixo, calcula o <b>multiplicador ℓ = (entrada a zerar) ÷ (pivô)</b> e faz <code>Li ← Li − ℓ·L(pivô)</code>.</li>
+<li>Se o pivô for 0, <b>troca</b> com uma linha de baixo que tenha número não nulo nessa coluna.</li>
+<li>Passa para a próxima coluna, uma linha abaixo. Repete até virar uma "escada" (<b>forma escalonada</b>).</li>
+<li><b>Substituição regressiva:</b> resolve de baixo para cima.</li>
+</ol>
+
+<h4>Exemplo completo</h4>
+<div id="gaussEx"></div>
+<p>De baixo para cima: 3z = 9 ⇒ <b>z = 3</b>; y − z = −1 ⇒ <b>y = 2</b>; x + y + z = 6 ⇒ <b>x = 1</b>.</p>
+
+<h3>Passo 4: ler o final (o mais cobrado!)</h3>
+<table class="t">
+<tr><th>Se no fim aparecer…</th><th>Então</th></tr>
+<tr><td>um pivô em toda coluna de incógnita</td><td><b>solução única</b> (um ponto)</td></tr>
+<tr><td>uma linha <span class="mx" data-m="0 0 0 0" data-aug="3"></span> e alguma coluna sem pivô</td><td><b>infinitas</b>: a incógnita sem pivô é <b>livre</b> (chama de t)</td></tr>
+<tr><td>uma linha <span class="mx" data-m="0 0 0 5" data-aug="3"></span> (0 = número ≠ 0)</td><td><b>nenhuma solução</b> (sistema impossível)</td></tr>
+</table>
+<p><b>Geometria das soluções:</b> 0 variáveis livres → <b>ponto</b>; 1 livre → <b>reta</b>; 2 livres → <b>plano</b>. Esse foi o item c) da EE1 Q1.</p>
+
+<h3>Questão de prova resolvida: EE1 Questão 1 (2,0 pts)</h3>
+<div class="card prova">
+<p>Rede: x₁ + x₃ = 4, −x₁ + x₂ = 0, x₂ + x₃ = 4.</p>
+<p><b>a) (1,0)</b> Matriz aumentada e eliminação, registrando as operações:</p>
+<div id="ee1q1"></div>
+<p>A 3ª linha zerou e não tem pivô na coluna 3, então <b>x₃ = t é livre</b>. De baixo para cima: x₂ + t = 4 ⇒ x₂ = 4 − t; x₁ + t = 4 ⇒ x₁ = 4 − t.</p>
+<p class="big">x = (4 − t, 4 − t, t)ᵀ, t ∈ ℝ</p>
+<p><b>b) (0,6)</b> Taxas não negativas: 4 − t ≥ 0 e t ≥ 0 ⇒ <b>0 ≤ t ≤ 4</b>.</p>
+<p><b>c) (0,4)</b> É uma <b>reta</b>, porque há <b>uma variável livre</b>: (4, 4, 0)ᵀ + t(−1, −1, 1)ᵀ.</p>
+</div>
+
+<div class="card trap"><b>Pegadinhas (MP3):</b>
+<ul>
+<li>A <b>ordem</b> das operações importa: cada uma usa o conteúdo <i>atual</i> das linhas (MP3 I.1, F).</li>
+<li>Esquecer de aplicar a operação no lado direito (depois da barra) gera um sistema diferente (MP3 III.5, F).</li>
+<li>Trocar linhas inteiras (com o lado direito junto) preserva as soluções (MP3 III.1, V).</li>
+<li>Se tu tira uma equação de um sistema 3×3 com solução única, sobram 2 equações e 3 incógnitas: <b>infinitas</b> soluções, não "ainda única" (MP3 III.4, F).</li>
+</ul></div>
+
+<div class="sim">
+<h4>🧪 Simulador: Gauss passo a passo</h4>
+<p>Digita a matriz aumentada, uma linha por equação, com o lado direito na última coluna. Aceita frações (3/2) e negativos.</p>
+<textarea id="gs_in">0 2 1 5
+1 1 1 6
+2 1 3 14</textarea><br>
+<button onclick="gaussRun()">Escalonar</button>
+<button class="sec" onclick="document.getElementById('gs_in').value='1 0 1 4\n-1 1 0 0\n0 1 1 4';gaussRun()">EE1 Q1</button>
+<button class="sec" onclick="document.getElementById('gs_in').value='1 1 2 3\n2 3 5 8\n1 2 3 6';gaussRun()">sem solução</button>
+<div class="out" id="gs_out"></div>
+<p style="font-size:14px;color:var(--mut)">Inventa um sistema, resolve no papel e confere aqui.</p>
+</div>
+
+<h3>Exercícios (faz no papel, registrando cada operação)</h3>
+<details><summary>E1. x + y + z = 6, 2x + 3y + z = 11, x + 2y + 3z = 14</summary><details class="ans"><summary>Resposta</summary>L2 ← L2 − 2L1 → [0 1 −1 | −1]; L3 ← L3 − 1·L1 → [0 1 2 | 8]; L3 ← L3 − 1·L2 → [0 0 3 | 9]. <b>(x, y, z) = (1, 2, 3)</b>.</details></details>
+<details><summary>E2. x + 2y − z = 3, 2x + 4y + z = 9, 3x + 6y = 12</summary><details class="ans"><summary>Resposta</summary>L2 ← L2 − 2L1 → [0 0 3 | 3]; L3 ← L3 − 3L1 → [0 0 3 | 3]; L3 ← L3 − 1·L2 → [0 0 0 | 0]. A coluna de y não tem pivô, então <b>y = t é livre</b>. 3z = 3 ⇒ z = 1; x + 2t − 1 = 3 ⇒ x = 4 − 2t.<br><b>(x, y, z) = (4 − 2t, t, 1) = (4, 0, 1) + t(−2, 1, 0)</b>: uma reta.</details></details>
+<details><summary>E3. x + y + 2z = 3, 2x + 3y + 5z = 8, x + 2y + 3z = 6</summary><details class="ans"><summary>Resposta</summary>L2 ← L2 − 2L1 → [0 1 1 | 2]; L3 ← L3 − L1 → [0 1 1 | 3]; L3 ← L3 − L2 → <b>[0 0 0 | 1]</b>, ou seja, 0 = 1. <b>Nenhuma solução.</b></details></details>
+<details><summary>E4 (pivô zero). 2y + z = 5, x + y + z = 6, 2x + y + 3z = 14</summary><details class="ans"><summary>Resposta</summary>O pivô da coluna 1 é 0: <b>L1 ↔ L2</b>. L3 ← L3 − 2L1 → [0 −1 1 | 2]; L3 ← L3 − (−1/2)·L2 → [0 0 3/2 | 9/2]. z = 3; 2y + 3 = 5 ⇒ y = 1; x = 6 − 1 − 3 = 2. <b>(2, 1, 3)</b>.</details></details>
+<details><summary>E5 (tipo EE). Rede: x₁ + x₂ = 7, x₂ − x₃ = 2, x₁ + x₃ = 5. Resolve com x₃ = t, diz que t deixa as 3 taxas ≥ 0 e se é ponto, reta ou plano.</summary><details class="ans"><summary>Resposta</summary>L3 ← L3 − 1·L1 → [0 −1 1 | −2]; L3 ← L3 − (−1)·L2 → [0 0 0 | 0]. x₂ = 2 + t, x₁ = 7 − x₂ = 5 − t. <b>x = (5 − t, 2 + t, t)</b>. As condições t ≥ 0, 2 + t ≥ 0 e 5 − t ≥ 0 dão <b>0 ≤ t ≤ 5</b>. É uma <b>reta</b> (1 variável livre).</details></details>
+<div class="done-row"><label><input type="checkbox" class="donebox" data-k="gauss"> ✓ terminei este módulo</label></div>
+</section>
+
+<!-- ================= 3 PRODUTOS ================= -->
+<section id="prod" data-t="3 · Produtos">
+<h2>3 · Propriedades elementares das matrizes I (produtos)</h2>
+<p><span class="tag">aula 4</span><span class="tag">MP4</span><span class="tag">EE1 Q3</span></p>
+
+<h3>Quando dá para multiplicar</h3>
+<p class="big">(m×<b>n</b>) · (<b>n</b>×p) = m×p</p>
+<p>Os números "de dentro" precisam ser iguais, e o resultado tem os "de fora". Por exemplo, A 3×2 vezes B 2×3 dá uma matriz 3×3, e B·A dá 2×2. <b>Por isso AB e BA podem ter até tamanhos diferentes.</b></p>
+
+<h3>Os 4 jeitos de ver AB (a MP4 cobrou todos)</h3>
+<p>A = <span class="mx" data-m="1 2; 0 1; 3 -1"></span>, &nbsp; B = <span class="mx" data-m="2 0 1; 1 1 0"></span>, &nbsp; AB = <span class="mx" data-m="4 2 1; 1 1 0; 5 -1 3"></span></p>
+<ol>
+<li><b>Entrada por entrada:</b> (AB)<sub>ij</sub> = (linha i de A)·(coluna j de B). Ex.: (AB)₃₁ = 3·2 + (−1)·1 = 5.</li>
+<li><b>Por colunas:</b> a coluna j de AB é A·(coluna j de B), ou seja, uma <b>combinação das colunas de A</b>. Coluna 1 de AB = 2·(1, 0, 3) + 1·(2, 1, −1) = (4, 1, 5).</li>
+<li><b>Por linhas:</b> a linha i de AB é (linha i de A)·B, ou seja, uma <b>combinação das linhas de B</b>. Linha 1 de AB = 1·(2, 0, 1) + 2·(1, 1, 0) = (4, 2, 1).</li>
+<li><b>Coluna × linha:</b> AB = (col 1 de A)(linha 1 de B) + (col 2 de A)(linha 2 de B), uma soma de matrizes. O índice da coluna de A <b>casa</b> com o da linha de B (na MP4 IV.5, a₁g₁ + a₂g₃ + a₃g₂ estava errado).</li>
+</ol>
+
+<h3>As regras</h3>
+<table class="t">
+<tr><th>Vale ✓</th><th>NÃO vale ✗</th></tr>
+<tr><td>Associativa: (AB)C = A(BC)<br>Distributiva: A(B + C) = AB + AC e (A + B)C = AC + BC<br>AI = IA = A</td><td>Comutativa: em geral <b>AB ≠ BA</b><br>"Mudar a ordem porque é associativa" (MP4 II.5, F)<br>G(A + B) = (A + B)G (MP4 IV.2, F)</td></tr>
+</table>
+<p>Exemplo de AB ≠ BA: A = <span class="mx" data-m="1 2;3 4"></span>, B = <span class="mx" data-m="0 1;1 0"></span>. AB = <span class="mx" data-m="2 1;4 3"></span> troca as <b>colunas</b> de A, e BA = <span class="mx" data-m="3 4;1 2"></span> troca as <b>linhas</b> de A.</p>
+
+<h3>Custo de multiplicar</h3>
+<p>(m×n)·(n×p) custa <b>m·n·p multiplicações</b>. Num produto de três matrizes, a ordem dos parênteses <b>não muda o resultado</b> (associatividade), mas <b>muda o custo</b>.</p>
+
+<h3>Matriz de adjacência (rede)</h3>
+<p>N<sub>ij</sub> = 1 se tem seta i → j. Então:</p>
+<ul>
+<li><b>(N²)<sub>ij</sub></b> = nº de caminhos de <b>2 setas</b> de i até j (i → k → j). Da mesma forma, N³ conta os de 3 setas.</li>
+<li><b>N + N² = N(I + N)</b> conta caminhos de 1 ou 2 setas.</li>
+<li>Diagonal de N zerada <b>não</b> garante diagonal de N² zerada, porque pode ter ida e volta i → k → i (MP4 III.2, F). N² também não é simétrica em geral (MP4 III.5, F).</li>
+</ul>
+
+<h3>Questão de prova resolvida: EE1 Questão 3 (2,0 pts)</h3>
+<div class="card prova">
+<p>N = <span class="mx" data-m="0 1 1; 0 0 1; 0 0 0"></span> (setas 1→2, 1→3, 2→3), &nbsp; W = <span class="mx" data-m="1 0; 0 1; 1 1"></span>, &nbsp; s = (1, 2)ᵀ</p>
+<p><b>a) (0,6)</b> Cada linha de NW combina as <b>linhas de W</b> com os pesos da linha de N:<br>
+linha 1 = 0·(1 0) + 1·(0 1) + 1·(1 1) = (1 2)<br>linha 2 = 0·(1 0) + 0·(0 1) + 1·(1 1) = (1 1)<br>linha 3 = (0 0) &nbsp;⇒&nbsp; NW = <span class="mx" data-m="1 2; 1 1; 0 0"></span></p>
+<p><b>b) (0,6)</b> (N²)₁₃ = <b>1</b> (o caminho 1 → 2 → 3). [N(I₃ + N)]₁₃ = N₁₃ + (N²)₁₃ = 1 + 1 = <b>2</b>. Uma seta: 1 → 3. Duas setas: 1 → 2 → 3.</p>
+<p><b>c) (0,8)</b> N·W: 3·3·2 = 18; (NW)·s: 3·2·1 = 6 ⇒ <b>total 24</b>. W·s: 3·2·1 = 6; N·(Ws): 3·3·1 = 9 ⇒ <b>total 15</b>. Menor custo: <b>15</b>. Propriedade: <b>associatividade</b>.</p>
+</div>
+
+<div class="sim">
+<h4>🧪 Simulador: produto, custo e caminhos</h4>
+<div class="grid2">
+<div>A =<br><textarea id="pm_a">0 1 1
+0 0 1
+0 0 0</textarea></div>
+<div>B =<br><textarea id="pm_b">1 0
+0 1
+1 1</textarea></div>
+</div>
+<button onclick="prodRun()">Calcular AB e BA</button>
+<button class="sec" onclick="powRun()">Potências de A (caminhos)</button> k = <input id="pm_k" size="2" value="2">
+<div class="out" id="pm_out"></div>
+</div>
+
+<h3>Exercícios</h3>
+<details><summary>P1. Com A = [1 2; 0 1; 3 −1] (3×2) e B = [2 0 1; 1 1 0] (2×3), qual o tamanho de AB e de BA? Calcula as duas.</summary><details class="ans"><summary>Resposta</summary>AB é 3×3 = <span class="mx" data-m="4 2 1; 1 1 0; 5 -1 3"></span>; BA é 2×2 = <span class="mx" data-m="5 3; 1 3"></span>. Nem o tamanho é igual.</details></details>
+<details><summary>P2. Sem calcular tudo: a 2ª coluna de AB (do P1) é combinação de quê? Com quais pesos?</summary><details class="ans"><summary>Resposta</summary>Das <b>colunas de A</b>, com os pesos da 2ª coluna de B, (0, 1): 0·(1, 0, 3) + 1·(2, 1, −1) = (2, 1, −1). ✓</details></details>
+<details><summary>P3. Rede com setas 1→2, 1→3, 2→3, 2→4, 3→4, 4→1. Quantos caminhos de 2 setas vão de 1 até 4? E de 3 setas, de 1 até 1?</summary><details class="ans"><summary>Resposta</summary>N = <span class="mx" data-m="0 1 1 0; 0 0 1 1; 0 0 0 1; 1 0 0 0"></span>. N² = <span class="mx" data-m="0 0 1 2; 1 0 0 1; 1 0 0 0; 0 1 1 0"></span>: <b>(N²)₁₄ = 2</b> (1→2→4 e 1→3→4). N³ = <span class="mx" data-m="2 0 0 1; 1 1 1 0; 0 1 1 0; 0 0 1 2"></span>: <b>(N³)₁₁ = 2</b> (1→2→4→1 e 1→3→4→1).</details></details>
+<details><summary>P4. A é 3×2, B é 2×3, x é 3×1. Quanto custa (AB)x e A(Bx)?</summary><details class="ans"><summary>Resposta</summary>(AB)x: 3·2·3 + 3·3·1 = 18 + 9 = <b>27</b>. A(Bx): 2·3·1 + 3·2·1 = 6 + 6 = <b>12</b>. Melhor: A(Bx). O resultado é o mesmo (associatividade).</details></details>
+<details><summary>P5 (V/F). "Se eu troco as duas colunas de C, a matriz T = QC tem as duas linhas trocadas."</summary><details class="ans"><summary>Resposta</summary><b>F</b> (MP4 I.5). Mexer nas colunas de C mexe nas <b>colunas</b> de QC, porque a coluna j de QC é Q·(coluna j de C).</details></details>
+<div class="done-row"><label><input type="checkbox" class="donebox" data-k="prod"> ✓ terminei este módulo</label></div>
+</section>
+
+<!-- ================= 4 DETERMINANTE ================= -->
+<section id="det" data-t="4 · Determinante">
+<h2>4 · Determinantes I</h2>
+<p><span class="tag">aula 14</span><span class="tag">EE2 Q4</span> Não teve MP desse assunto. O modelo é a EE2 Q4.</p>
+
+<h3>O que é (2×2)</h3>
+<p class="big">det <span class="mx" data-m="a b; c d"></span> = ad − bc</p>
+<p><b>Significado:</b> é a <b>área com sinal</b> do paralelogramo formado pelas <b>colunas</b> de A, que é a imagem do quadrado unitário por x ↦ Ax.</p>
+<ul>
+<li>det &gt; 0: o giro da coluna 1 até a coluna 2 (pelo menor ângulo) é anti-horário, e a figura mantém a orientação.</li>
+<li>det &lt; 0: a figura sai <b>espelhada</b> e a orientação inverte.</li>
+<li>det = 0: as colunas ficam na mesma reta, a figura achata e a <b>matriz não é inversível</b>.</li>
+</ul>
+<p>Em 3×3, <b>|det A| é o volume</b> do paralelepípedo das colunas, e o sinal dá a orientação (regra da mão direita).</p>
+<svg id="detFig" width="900" height="300" viewBox="0 0 900 300"></svg>
+
+<h3>As 3 propriedades que DEFINEM o determinante</h3>
+<ol>
+<li><b>det I = 1.</b></li>
+<li><b>Trocar duas linhas troca o sinal.</b></li>
+<li><b>É linear em cada linha separadamente:</b> multiplicar UMA linha por c multiplica o det por c, e somar numa linha separa em dois determinantes.</li>
+</ol>
+<h4>Consequências (decora!)</h4>
+<table class="t">
+<tr><th>Operação / situação</th><th>Efeito no det</th></tr>
+<tr><td><code>Li ← Li − ℓ·Lj</code> (a operação do Gauss)</td><td><b>não muda</b></td></tr>
+<tr><td><code>Li ↔ Lj</code></td><td><b>troca o sinal</b></td></tr>
+<tr><td><code>Li ← c·Li</code></td><td>multiplica por c</td></tr>
+<tr><td>duas linhas iguais, ou uma linha de zeros</td><td>det = 0</td></tr>
+<tr><td>matriz triangular</td><td>produto da diagonal</td></tr>
+<tr><td>det(AB)</td><td>det A · det B</td></tr>
+<tr><td>det(Aᵀ)</td><td>det A</td></tr>
+<tr><td>det(λA), com A n×n</td><td><b>λⁿ</b>·det A (cada uma das n linhas leva um λ)</td></tr>
+<tr><td>A inversível</td><td>⇔ det A ≠ 0, e det(A⁻¹) = 1/det A</td></tr>
+</table>
+
+<h3>A receita da prova: determinante pelos pivôs</h3>
+<div class="card okc">
+<ol>
+<li>Escalona A usando <b>só</b> <code>Li ← Li + c·Lj</code> (que não muda o det) e <b>trocas</b> (cada uma troca o sinal). Não multiplica linha nenhuma: foi exatamente o que a EE2 pediu.</li>
+<li>No fim fica uma matriz triangular com os <b>pivôs p₁, …, pₙ</b> na diagonal.</li>
+<li><b>det A = (−1)^(nº de trocas) · p₁·p₂·…·pₙ.</b> Se faltar um pivô, det A = 0.</li>
+</ol>
+</div>
+
+<h3>Questão de prova resolvida: EE2 Questão 4 (2,0 pts)</h3>
+<div class="card prova">
+<p>A(t) = <span class="mx" data-m="0 1 1; 2 1 0; 2 2 t"></span>: o cubo unitário vira o paralelepípedo das colunas.</p>
+<p><b>a) (1,0)</b> Troca as duas primeiras linhas (L1 ↔ L2) e escalona só com Li ← Li + cLj:</p>
+<div id="ee2q4"></div>
+<p>Forma escalonada: <span class="mx" data-m="2 1 0; 0 1 1; 0 0 t−1"></span>. Houve <b>1 troca</b>, então det A(t) = (−1)¹·2·1·(t − 1) = <b>−2(t − 1)</b>.</p>
+<p><b>b) (0,6)</b> Deixa de ser inversível quando det = 0: <b>t = 1</b>.</p>
+<p><b>c) (0,4)</b> t = 2: det = −2. <b>Volume = |−2| = 2</b>. Como o det é negativo, A(2) <b>inverte</b> a orientação.</p>
+</div>
+
+<div class="sim">
+<h4>🧪 Simulador: determinante pelos pivôs</h4>
+<textarea id="dt_in">0 1 1
+2 1 0
+2 2 2</textarea><br>
+<button onclick="detRun()">Calcular</button>
+<button class="sec" onclick="document.getElementById('dt_in').value='0 2 1\n1 1 0\n2 4 3';detRun()">exemplo com troca</button>
+<button class="sec" onclick="document.getElementById('dt_in').value='2 1\n1 3';detRun()">2×2 (com desenho)</button>
+<div class="out" id="dt_out"></div>
+<svg id="dtFig" width="900" height="300" viewBox="0 0 900 300" style="display:none"></svg>
+</div>
+
+<h3>Exercícios</h3>
+<details><summary>D1. det [3 1; 1 2] e det [1 2; 3 4]. Qual mantém e qual inverte a orientação?</summary><details class="ans"><summary>Resposta</summary>3·2 − 1·1 = <b>5</b> (mantém, área 5). 1·4 − 2·3 = <b>−2</b> (inverte, área 2).</details></details>
+<details><summary>D2. det de [0 2 1; 1 1 0; 2 4 3] pelos pivôs.</summary><details class="ans"><summary>Resposta</summary>L1 ↔ L2 (1 troca) → [1 1 0; 0 2 1; 2 4 3]; L3 ← L3 − 2L1 → [0 2 3]; L3 ← L3 − 1·L2 → [0 0 2]. Pivôs 1, 2, 2. det = (−1)¹·1·2·2 = <b>−4</b>.</details></details>
+<details><summary>D3. det de [1 2 3; 2 5 7; 1 3 5].</summary><details class="ans"><summary>Resposta</summary>L2 ← L2 − 2L1 → [0 1 1]; L3 ← L3 − L1 → [0 1 2]; L3 ← L3 − L2 → [0 0 1]. Sem trocas, pivôs 1, 1, 1: <b>det = 1</b>.</details></details>
+<details><summary>D4. Para que t a matriz [1 1 1; 1 2 3; 1 t 9] não é inversível?</summary><details class="ans"><summary>Resposta</summary>L2 ← L2 − L1 → [0 1 2]; L3 ← L3 − L1 → [0 t−1 8]; L3 ← L3 − (t−1)L2 → [0 0 8 − 2(t−1)] = [0 0 10 − 2t]. det = 10 − 2t = 0 ⇒ <b>t = 5</b>.</details></details>
+<details><summary>D5. A é 3×3 com det A = 3. Calcula det(2A), det(Aᵀ), det(A²), det(A⁻¹) e o det depois de trocar duas linhas de A.</summary><details class="ans"><summary>Resposta</summary>det(2A) = 2³·3 = <b>24</b> (não é 6!); det(Aᵀ) = <b>3</b>; det(A²) = 3·3 = <b>9</b>; det(A⁻¹) = <b>1/3</b>; com a troca: <b>−3</b>.</details></details>
+<details><summary>D6. Volume do paralelepípedo de arestas (2, 0, 0), (0, 3, 0), (0, 0, −1). Preserva ou inverte?</summary><details class="ans"><summary>Resposta</summary>Matriz diagonal: det = 2·3·(−1) = −6. <b>Volume 6, inverte.</b></details></details>
+<div class="done-row"><label><input type="checkbox" class="donebox" data-k="det"> ✓ terminei este módulo</label></div>
+</section>
+
+<!-- ================= 5 TL ================= -->
+<section id="tl" data-t="5 · Transf. lineares">
+<h2>5 · Transformações lineares (I e II)</h2>
+<p><span class="tag">aulas 10 e 11</span><span class="tag">EE2 Q1</span></p>
+
+<h3>O que é</h3>
+<p>Uma <b>transformação</b> T: ℝⁿ → ℝᵐ é uma "máquina" que recebe um vetor de ℝⁿ e devolve um de ℝᵐ. Ela é <b>linear</b> se:</p>
+<ul><li>T(u + v) = T(u) + T(v), e</li><li>T(λu) = λ·T(u), para todo número λ.</li></ul>
+<p><b>Teste rápido:</b> uma TL sempre leva 0 em 0. T(x, y) = (x + 1, y) <b>não é linear</b>, porque T(0, 0) = (1, 0). T(x, y) = (x², y) também não: T(2·(1, 0)) = (4, 0), mas 2·T(1, 0) = (2, 0). <b>Regra prática:</b> se cada coordenada da saída é "número·x + número·y + …", sem constante solta, sem quadrado e sem produto xy, ela é linear.</p>
+
+<h3>A matriz canônica: a receita que mais cai</h3>
+<div class="card okc">
+<p class="big"><b>A coluna j da matriz de T é T(eⱼ)</b></p>
+<p>Aqui e₁ = (1, 0, …), e₂ = (0, 1, …), etc. Tamanho: T: ℝⁿ → ℝᵐ dá uma matriz <b>m×n</b> (m = tamanho da saída = linhas; n = tamanho da entrada = colunas).</p>
+<p><b>Atalho:</b> escreve os coeficientes de cada fórmula da saída como uma <b>linha</b>, com cada variável na sua coluna.</p>
+</div>
+<p>Exemplo: T(x, y) = (x + 2y, 3x − y). T(e₁) = T(1, 0) = (1, 3) e T(e₂) = T(0, 1) = (2, −1), então [T] = <span class="mx" data-m="1 2; 3 -1"></span>. O atalho confere: linha 1 = coeficientes de x + 2y, linha 2 = coeficientes de 3x − y.</p>
+<p>Depois disso, <b>aplicar T é multiplicar pela matriz</b>: T(x) = [T]·x.</p>
+
+<h3>As transformações do plano (desenho)</h3>
+<table class="t">
+<tr><th>Transformação</th><th>Matriz</th><th>Por quê (para onde vão e₁ e e₂)</th></tr>
+<tr><td>Rotação de θ (anti-horário)</td><td><span class="mx" data-m="cosθ −senθ; senθ cosθ"></span></td><td>e₁ → (cos θ, sen θ)</td></tr>
+<tr><td>Rotação de 90°</td><td><span class="mx" data-m="0 -1; 1 0"></span></td><td>e₁ → e₂, e₂ → −e₁</td></tr>
+<tr><td>Reflexão no eixo x</td><td><span class="mx" data-m="1 0; 0 -1"></span></td><td>(x, y) → (x, −y)</td></tr>
+<tr><td>Reflexão na reta y = x</td><td><span class="mx" data-m="0 1; 1 0"></span></td><td>troca x com y</td></tr>
+<tr><td>Projeção no eixo x</td><td><span class="mx" data-m="1 0; 0 0"></span></td><td>(x, y) → (x, 0)</td></tr>
+<tr><td>Cisalhamento</td><td><span class="mx" data-m="1 k; 0 1"></span></td><td>e₂ → (k, 1): "empurra" de lado</td></tr>
+</table>
+<svg id="tlFig" width="900" height="300" viewBox="0 0 900 300"></svg>
+
+<h3>Núcleo</h3>
+<p>O <b>núcleo</b> de T (ker T) é o conjunto dos vetores que T leva em <b>zero</b>. Para achar: resolve [T]·x = 0 por <b>Gauss</b>. As variáveis livres viram uma base do núcleo (as "soluções especiais"). Se o núcleo só tem o vetor 0, T não perde informação.</p>
+
+<h3>Composição (aula 11)</h3>
+<div class="card okc"><p class="big">(T ∘ S)(x) = T(S(x)) &nbsp;&nbsp;⇒&nbsp;&nbsp; [T ∘ S] = [T]·[S]</p>
+<p>Lê-se "T depois de S": <b>S age primeiro</b>, e a matriz dela fica <b>à direita</b>. Os tamanhos precisam encaixar: S: ℝ² → ℝ³ é 3×2, T: ℝ³ → ℝ² é 2×3, e [T][S] é 2×2.</p>
+<p>A ordem importa: girar 90° e depois refletir em y = x não é o mesmo que refletir e depois girar. [R₉₀][Ref] = <span class="mx" data-m="-1 0;0 1"></span> e [Ref][R₉₀] = <span class="mx" data-m="1 0;0 -1"></span>. A composição de duas reflexões é uma rotação, e a de duas rotações é a rotação pela soma dos ângulos.</p></div>
+
+<h3>Matriz numa outra base (aula 11)</h3>
+<p>Se B = {b₁, b₂} é uma base, a matriz de T na base B, [T]_B, tem na coluna j <b>as coordenadas de T(bⱼ) na base B</b>. Em fórmula: [T]_B = B⁻¹AB, onde A é a matriz canônica e B tem b₁ e b₂ como colunas.</p>
+<p>Exemplo do site: A = <span class="mx" data-m="2 1;1 2"></span>, b₁ = (1, 1), b₂ = (1, −1). A·b₁ = (3, 3) = <b>3</b>b₁ e A·b₂ = (1, −1) = <b>1</b>b₂, então [T]_B = <span class="mx" data-m="3 0;0 1"></span>. Nessa base a matriz é diagonal.</p>
+
+<h3>Questão de prova resolvida: EE2 Questão 1 (2,0 pts)</h3>
+<div class="card prova">
+<p>S: ℝ² → ℝ³, S(u, v) = (u, v, u − v). &nbsp; T: ℝ³ → ℝ², T(x, y, z) = (x + y, y + z).</p>
+<p><b>a) (0,6)</b> Coeficientes de cada fórmula em linha:<br>[S] = <span class="mx" data-m="1 0; 0 1; 1 -1"></span> (3×2) &nbsp; [T] = <span class="mx" data-m="1 1 0; 0 1 1"></span> (2×3)</p>
+<p><b>b) (0,6)</b> Núcleo: x + y = 0 e y + z = 0. Tomando z = t livre: y = −t, x = t. Base do núcleo de T: <b>{(1, −1, 1)ᵀ}</b>.</p>
+<p><b>c) (0,8)</b> [T][S] = <span class="mx" data-m="1 1 0; 0 1 1"></span><span class="mx" data-m="1 0; 0 1; 1 -1"></span> = <span class="mx" data-m="1 1; 1 0"></span>, ou direto: T(u, v, u − v) = (u + v, v + u − v) = <b>(u + v, u)ᵀ</b>. Com as leituras finais 7 e 3: u + v = 7 e u = 3 ⇒ <b>(u, v) = (3, 4)</b>.</p>
+</div>
+
+<div class="sim">
+<h4>🧪 Simulador: transformação linear</h4>
+<p><b>Desenho (2×2):</b> digita [T] e vê o quadrado e a letra F transformados.</p>
+<input id="tl_m" size="16" value="0 -1; 1 0"> <button onclick="tlDraw()">Desenhar</button>
+<button class="sec" onclick="tlSet('0 -1; 1 0')">rotação 90°</button>
+<button class="sec" onclick="tlSet('1 0; 0 -1')">reflexão eixo x</button>
+<button class="sec" onclick="tlSet('0 1; 1 0')">reflexão y=x</button>
+<button class="sec" onclick="tlSet('1 0; 0 0')">projeção</button>
+<button class="sec" onclick="tlSet('1 1; 0 1')">cisalhamento</button>
+<div class="out" id="tl_out"></div>
+<svg id="tlSimFig" width="900" height="300" viewBox="0 0 900 300"></svg>
+<hr style="border:0;border-top:1px solid #cfdcf2">
+<p><b>Núcleo e composição (qualquer tamanho):</b></p>
+<div class="grid2">
+<div>[T] =<br><textarea id="tk_t">1 1 0
+0 1 1</textarea></div>
+<div>[S] (opcional, para T∘S) =<br><textarea id="tk_s">1 0
+0 1
+1 -1</textarea></div>
+</div>
+<button onclick="tlKer()">Núcleo de T e matriz de T∘S</button>
+<div class="out" id="tk_out"></div>
+</div>
+
+<h3>Exercícios</h3>
+<details><summary>T1. Matriz de T(x, y) = (x + 2y, 3x − y). Quanto vale T(2, 1)?</summary><details class="ans"><summary>Resposta</summary>[T] = <span class="mx" data-m="1 2; 3 -1"></span>; T(2, 1) = (2 + 2, 6 − 1) = <b>(4, 5)</b>.</details></details>
+<details><summary>T2. Quais são lineares? (a) T(x, y) = (2x, x + y) (b) T(x, y) = (x + 1, y) (c) T(x, y) = (xy, 0) (d) T(x, y, z) = (x − z, 0, y)</summary><details class="ans"><summary>Resposta</summary>(a) <b>sim</b>; (b) <b>não</b> (T(0) ≠ 0); (c) <b>não</b> (produto xy); (d) <b>sim</b>, com matriz 3×3 [1 0 −1; 0 0 0; 0 1 0].</details></details>
+<details><summary>T3. Base do núcleo de T(x, y, z) = (x − y, y − z). E de T(x, y, z) = (x + 2y − z, 2x + 4y − 2z)?</summary><details class="ans"><summary>Resposta</summary>1º: x = y = z, base <b>{(1, 1, 1)}</b>. 2º: só sobra 1 equação, x = −2y + z, com 2 livres: base <b>{(−2, 1, 0), (1, 0, 1)}</b>.</details></details>
+<details><summary>T4. Matriz de "girar 90° e depois refletir na reta y = x". E na ordem contrária?</summary><details class="ans"><summary>Resposta</summary>"Girar e depois refletir" = Ref∘R₉₀ = [Ref][R₉₀] = <span class="mx" data-m="1 0;0 -1"></span> (reflexão no eixo x). Ao contrário: [R₉₀][Ref] = <span class="mx" data-m="-1 0;0 1"></span> (reflexão no eixo y). <b>São diferentes.</b></details></details>
+<details><summary>T5 (tipo EE). S(u, v) = (u + v, u − v, 2v), T(x, y, z) = (x + z, y + z). Matrizes, T∘S e (u, v) para leituras finais 5 e 3.</summary><details class="ans"><summary>Resposta</summary>[S] = <span class="mx" data-m="1 1; 1 -1; 0 2"></span>, [T] = <span class="mx" data-m="1 0 1; 0 1 1"></span>, [T][S] = <span class="mx" data-m="1 3; 1 1"></span>, ou seja, (T∘S)(u, v) = (u + 3v, u + v). u + 3v = 5 e u + v = 3 ⇒ <b>(u, v) = (2, 1)</b>.</details></details>
+<div class="done-row"><label><input type="checkbox" class="donebox" data-k="tl"> ✓ terminei este módulo</label></div>
+</section>
+
+<!-- ================= VÍDEOS ================= -->
+<section id="videos" data-t="🎬 Vídeos">
+<h2>🎬 Vídeos</h2>
+<p>★ = conjunto mínimo. Todos estão em português.</p>
+<div class="card tip"><b>Dica dos vídeos do 3Blue1Brown:</b> eles são os mais bonitos para entender o desenho. Têm <b>áudio dublado em português</b>: clica na engrenagem ⚙ → <b>Faixa de áudio → Português (BR)</b>. O título aparece traduzido, mas o áudio padrão é em inglês.</div>
+<div id="vidlist"></div>
+<div class="card trap"><b>Cuidados com os vídeos:</b>
+<ul>
+<li>A Matemateca, no "Determinante por escalonamento", também <b>multiplica linhas</b> e compensa no final. Isso está certo, mas na EE2 ele mandou usar <b>só Li ← Li + cLj</b> (e a troca pedida). Na prova, faz do jeito da receita do módulo 4.</li>
+<li>Vídeos de ensino médio sobre determinante (Sarrus, Laplace, "propriedades fácil e rápido") ensinam a calcular por fórmula. Isso é de Determinantes II, que não cai. O professor cobra <b>pelos pivôs</b>, com área e volume.</li>
+<li>Os vídeos de TL listados usam a mesma convenção do professor: T(eⱼ) vai na <b>coluna j</b>, e na composição a primeira a agir fica à direita. Conferi pelas transcrições.</li>
+</ul></div>
+</section>
+
+<!-- ================= SIMULADO ================= -->
+<section id="simulado" data-t="📝 Simulado">
+<h2>📝 Simulado: 5 questões, 100 minutos</h2>
+<p>Questões novas no formato do EE1 e do EE2, uma por assunto, 2 pontos cada. Liga o cronômetro, faz no papel sem consultar e só depois abre as respostas.</p>
+<p><button onclick="timer()" id="tbtn" style="background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 16px;font-size:15px;cursor:pointer">▶ Iniciar 100:00</button> <span id="tshow" class="big mono"></span></p>
+
+<div class="card"><h4>Questão 1 · Geometria das equações lineares (2,0)</h4>
+<p>Dois comandos de um robô produzem u = (3, 1)ᵀ e v = (1, −2)ᵀ.</p>
+<p><b>a) (0,8)</b> Escreve o sistema de x·u + y·v = (7, 0)ᵀ e resolve. <b>b) (0,6)</b> Interpreta a solução na imagem das linhas (retas) e na das colunas. <b>c) (0,6)</b> No sistema x + ky = 2, 2x + 4y = 5, para que k não há solução? Trocando o 5 por 4, o que acontece com esse k?</p>
+<details class="ans"><summary>Resposta</summary>a) 3x + y = 7 e x − 2y = 0 ⇒ x = 2y ⇒ 7y = 7 ⇒ <b>(x, y) = (2, 1)</b>. b) Linhas: as retas 3x + y = 7 e x − 2y = 0 se cruzam no ponto (2, 1). Colunas: 2·(3, 1) + 1·(1, −2) = (7, 0). c) <b>k = 2</b> (retas paralelas, sem solução). Com o lado direito 4, as duas equações viram a mesma reta: <b>infinitas</b> soluções.</details></div>
+
+<div class="card"><h4>Questão 2 · Eliminação de Gauss (2,0)</h4>
+<p>Rede: x₁ + x₂ = 5, x₂ − x₃ = 1, x₁ + x₃ = 4.</p>
+<p><b>a) (1,0)</b> Matriz aumentada, eliminação registrando as operações e todas as soluções com x₃ = t. <b>b) (0,6)</b> Para que t as três taxas são ≥ 0? <b>c) (0,4)</b> O conjunto solução é um ponto, uma reta ou um plano?</p>
+<details class="ans"><summary>Resposta</summary>a) [1 1 0 | 5; 0 1 −1 | 1; 1 0 1 | 4]. L3 ← L3 − L1 → [0 −1 1 | −1]; L3 ← L3 + L2 → [0 0 0 | 0]. x₂ = 1 + t, x₁ = 5 − x₂ = 4 − t. <b>x = (4 − t, 1 + t, t)ᵀ</b>. b) t ≥ 0, 1 + t ≥ 0, 4 − t ≥ 0 ⇒ <b>0 ≤ t ≤ 4</b>. c) <b>Reta</b> (uma variável livre): (4, 1, 0) + t(−1, 1, 1).</details></div>
+
+<div class="card"><h4>Questão 3 · Produtos de matrizes (2,0)</h4>
+<p>Setas 1→2, 2→3, 3→1, 3→2: N = <span class="mx" data-m="0 1 0; 0 0 1; 1 1 0"></span>, &nbsp; W = <span class="mx" data-m="1 2; 0 1; 1 0"></span>, &nbsp; s = (2, 1)ᵀ.</p>
+<p><b>a) (0,6)</b> Calcula NW pelas combinações de linhas de W. <b>b) (0,6)</b> (N²)₃₃ e (N + N²)₃₂, com os caminhos. <b>c) (0,8)</b> Custos de (NW)s e de N(Ws), o menor e a propriedade.</p>
+<details class="ans"><summary>Resposta</summary>a) linha 1 = linha 2 de W = (0 1); linha 2 = linha 3 de W = (1 0); linha 3 = linha 1 + linha 2 de W = (1 3). NW = <span class="mx" data-m="0 1; 1 0; 1 3"></span>. b) (N²)₃₃ = <b>1</b> (3→2→3). (N + N²)₃₂ = 1 + 1 = <b>2</b> (3→2 e 3→1→2). c) (NW)s: 3·3·2 + 3·2·1 = 18 + 6 = <b>24</b>; N(Ws): 3·2·1 + 3·3·1 = 6 + 9 = <b>15</b>. Menor: <b>15</b>, pela <b>associatividade</b>. Resultado (1, 2, 5)ᵀ.</details></div>
+
+<div class="card"><h4>Questão 4 · Determinante, volume e orientação (2,0)</h4>
+<p>A(t) = <span class="mx" data-m="0 1 2; 1 2 0; 2 t 1"></span>.</p>
+<p><b>a) (1,0)</b> Troca as duas primeiras linhas e escalona só com Li ← Li + cLj. Dá a matriz escalonada e det A(t). <b>b) (0,6)</b> Para que t A(t) não é inversível? <b>c) (0,4)</b> Para t = 2: volume e orientação.</p>
+<details class="ans"><summary>Resposta</summary>a) L1 ↔ L2 → [1 2 0; 0 1 2; 2 t 1]; L3 ← L3 − 2L1 → [0 t−4 1]; L3 ← L3 − (t−4)L2 → [0 0 9−2t]. Escalonada: <span class="mx" data-m="1 2 0; 0 1 2; 0 0 9−2t"></span>. Com 1 troca: <b>det A(t) = −(9 − 2t) = 2t − 9</b>. b) <b>t = 9/2</b>. c) det A(2) = −5: <b>volume 5, inverte</b> a orientação.</details></div>
+
+<div class="card"><h4>Questão 5 · Transformações lineares (2,0)</h4>
+<p>S: ℝ² → ℝ³, S(u, v) = (u + v, u, v). &nbsp; T: ℝ³ → ℝ², T(x, y, z) = (x − y, y + z).</p>
+<p><b>a) (0,6)</b> Matrizes de S e T nas bases canônicas. <b>b) (0,6)</b> Base do núcleo de T. <b>c) (0,8)</b> (T∘S)(u, v) e o par (u, v) com leituras finais 1 e 5.</p>
+<details class="ans"><summary>Resposta</summary>a) [S] = <span class="mx" data-m="1 1; 1 0; 0 1"></span>, [T] = <span class="mx" data-m="1 -1 0; 0 1 1"></span>. b) x = y e z = −y; com y = t: (t, t, −t). Base <b>{(1, 1, −1)}</b> (ou (−1, −1, 1), dá no mesmo). c) [T][S] = <span class="mx" data-m="0 1; 1 1"></span>: <b>(T∘S)(u, v) = (v, u + v)</b>. v = 1 e u + v = 5 ⇒ <b>(u, v) = (4, 1)</b>.</details></div>
+</section>
+
+<!-- ================= COLA ================= -->
+<section id="cola" data-t="🧠 Cola mental">
+<h2>🧠 Cola mental (lê na quinta de manhã)</h2>
+<div class="card">
+<h4>1 · Geometria</h4>
+<ul><li>Linhas: cada equação é uma reta ou plano; a solução é o cruzamento de <b>todas</b>.</li><li>Colunas: Ax = b ⇔ b = x₁·col₁ + x₂·col₂.</li><li>Concorrentes → 1 solução; paralelas → 0; coincidentes → ∞.</li></ul>
+<h4>2 · Gauss</h4>
+<ul><li>ℓ = entrada ÷ pivô; Li ← Li − ℓLj na linha <b>inteira</b>, inclusive depois da barra.</li><li>Pivô 0 → troca. [0 … 0 | c≠0] → impossível. Coluna sem pivô → variável livre t.</li><li>0 livres = ponto, 1 = reta, 2 = plano.</li></ul>
+<h4>3 · Produtos</h4>
+<ul><li>(m×n)(n×p) = m×p, custo m·n·p.</li><li>Coluna de AB = combinação das colunas de A. Linha de AB = combinação das linhas de B.</li><li>Associativa sim, comutativa NÃO. (N^k)ᵢⱼ = caminhos de k setas.</li></ul>
+<h4>4 · Determinante</h4>
+<ul><li>2×2: ad − bc. det = (−1)^trocas · produto dos pivôs.</li><li>Li + cLj não muda; troca → −; linha·c → ·c; det(λA) = λⁿ det A; det(AB) = det A·det B.</li><li>det = 0 ⇔ não inversível. |det| = área ou volume; det &lt; 0 inverte a orientação.</li></ul>
+<h4>5 · TL</h4>
+<ul><li>Coluna j = T(eⱼ). T: ℝⁿ → ℝᵐ dá matriz m×n. Atalho: coeficientes das fórmulas em linha.</li><li>Linear ⇒ T(0) = 0; não pode ter constante solta, quadrado ou xy.</li><li>Núcleo: Gauss em [T]x = 0. [T∘S] = [T][S] (S age primeiro).</li></ul>
+</div>
+<div class="card tip"><b>Na hora da prova:</b> lê a questão inteira antes; o item c) muitas vezes usa o resultado do a). Escreve as operações de linha (Li ← …), porque elas valem ponto. Confere cada resposta substituindo de volta (é rápido e pega erro de conta). Não deixa item em branco: vale ponto parcial.</div>
+</section>
+
+</main>
+
+<script>
+// Motor de álgebra linear com frações exatas (usado pelo curso e pelos testes em node)
+(function (root) {
+  function gcd(a, b) { a = a < 0n ? -a : a; b = b < 0n ? -b : b; while (b) { [a, b] = [b, a % b]; } return a; }
+  class Fr {
+    constructor(n, d = 1n) {
+      n = BigInt(n); d = BigInt(d);
+      if (d === 0n) throw new Error('divisão por zero');
+      if (d < 0n) { n = -n; d = -d; }
+      const g = gcd(n, d) || 1n; this.n = n / g; this.d = d / g;
+    }
+    static of(x) {
+      if (x instanceof Fr) return x;
+      if (typeof x === 'bigint') return new Fr(x);
+      if (typeof x === 'number') {
+        if (Number.isInteger(x)) return new Fr(BigInt(x));
+        return Fr.parse(String(x));
+      }
+      return Fr.parse(String(x));
+    }
+    static parse(s) {
+      s = String(s).trim().replace(',', '.').replace('−', '-');
+      if (!s) throw new Error('entrada vazia');
+      if (s.includes('/')) { const [a, b] = s.split('/'); return new Fr(Fr.parse(a).n * Fr.parse(b).d, Fr.parse(a).d * Fr.parse(b).n); }
+      if (!/^[-+]?\d*\.?\d+$/.test(s)) throw new Error('número inválido: ' + s);
+      if (s.includes('.')) { const neg = s.startsWith('-'); s = s.replace(/^[-+]/, ''); const [i, f] = s.split('.'); const d = 10n ** BigInt(f.length); const n = BigInt((i || '0') + f); return new Fr(neg ? -n : n, d); }
+      return new Fr(BigInt(s));
+    }
+    add(o) { o = Fr.of(o); return new Fr(this.n * o.d + o.n * this.d, this.d * o.d); }
+    sub(o) { o = Fr.of(o); return new Fr(this.n * o.d - o.n * this.d, this.d * o.d); }
+    mul(o) { o = Fr.of(o); return new Fr(this.n * o.n, this.d * o.d); }
+    div(o) { o = Fr.of(o); return new Fr(this.n * o.d, this.d * o.n); }
+    neg() { return new Fr(-this.n, this.d); }
+    isZero() { return this.n === 0n; }
+    eq(o) { o = Fr.of(o); return this.n === o.n && this.d === o.d; }
+    sign() { return this.n > 0n ? 1 : this.n < 0n ? -1 : 0; }
+    toString() { const s = this.d === 1n ? String(this.n) : `${this.n}/${this.d}`; return s.replace('-', '−'); }
+    toNumber() { return Number(this.n) / Number(this.d); }
+  }
+  const F = x => Fr.of(x);
+  const M = rows => rows.map(r => r.map(F));
+  const clone = A => A.map(r => r.slice());
+  function parseMatrix(text) {
+    const rows = String(text).trim().split(/\n|;/).map(r => r.trim()).filter(Boolean)
+      .map(r => r.replace(/\|/g, ' ').split(/[\s]+|,(?=\s)|\t/).filter(Boolean).map(Fr.parse));
+    if (!rows.length) throw new Error('matriz vazia');
+    const n = rows[0].length;
+    if (rows.some(r => r.length !== n)) throw new Error('todas as linhas precisam ter o mesmo número de entradas');
+    return rows;
+  }
+  const fmtRow = r => r.map(String);
+  const fmt = A => A.map(fmtRow);
+
+  // Eliminação de Gauss (forma escalonada), convenção da disciplina:
+  // troca Li ↔ Lj só quando o pivô é zero; Li ← Li − ℓ·Lj com ℓ = entrada/pivô.
+  // ncols = número de colunas de coeficientes (sem o lado direito).
+  function gauss(A0, ncols) {
+    const A = clone(M(A0)); const m = A.length; const nc = ncols ?? A[0].length;
+    const steps = []; const pivots = []; let swaps = 0; let r = 0;
+    for (let c = 0; c < nc && r < m; c++) {
+      let p = r; while (p < m && A[p][c].isZero()) p++;
+      if (p === m) continue;
+      if (p !== r) { [A[p], A[r]] = [A[r], A[p]]; swaps++; steps.push({ op: `L${r + 1} ↔ L${p + 1}`, A: clone(A) }); }
+      for (let i = r + 1; i < m; i++) {
+        if (A[i][c].isZero()) continue;
+        const l = A[i][c].div(A[r][c]);
+        A[i] = A[i].map((x, j) => x.sub(l.mul(A[r][j])));
+        steps.push({ op: `L${i + 1} ← L${i + 1} − (${l})·L${r + 1}`, mult: l, A: clone(A) });
+      }
+      pivots.push({ row: r, col: c, val: A[r][c] }); r++;
+    }
+    return { U: A, steps, pivots, swaps, rank: pivots.length };
+  }
+  // Forma escalonada reduzida (para escrever a solução geral / núcleo)
+  function rref(A0, ncols) {
+    const g = gauss(A0, ncols); const A = clone(g.U);
+    for (let k = g.pivots.length - 1; k >= 0; k--) {
+      const { row, col } = g.pivots[k]; const p = A[row][col];
+      A[row] = A[row].map(x => x.div(p));
+      for (let i = 0; i < row; i++) { const l = A[i][col]; if (!l.isZero()) A[i] = A[i].map((x, j) => x.sub(l.mul(A[row][j]))); }
+    }
+    return { R: A, pivots: g.pivots.map(p => p.col), rank: g.rank };
+  }
+  // Resolve [A | b]: devolve {tipo:'única'|'infinitas'|'nenhuma', particular, especiais, livres}
+  function solve(Aug) {
+    const A = M(Aug); const n = A[0].length - 1; const { R, pivots } = rref(A, n);
+    for (const row of R) if (row.slice(0, n).every(x => x.isZero()) && !row[n].isZero()) return { tipo: 'nenhuma', R };
+    const free = []; for (let j = 0; j < n; j++) if (!pivots.includes(j)) free.push(j);
+    const part = Array(n).fill(F(0)); pivots.forEach((c, k) => { part[c] = R[k][n]; });
+    const especiais = free.map(f => { const v = Array(n).fill(F(0)); v[f] = F(1); pivots.forEach((c, k) => { v[c] = R[k][f].neg(); }); return v; });
+    return { tipo: free.length ? 'infinitas' : 'única', particular: part, especiais, livres: free, R };
+  }
+  function nullspace(A0) { const A = M(A0); const n = A[0].length; const aug = A.map(r => r.concat([F(0)])); const s = solve(aug); return s.especiais || []; }
+  function det(A0) {
+    const A = M(A0); const n = A.length; if (A.some(r => r.length !== n)) throw new Error('o determinante só existe para matriz quadrada');
+    const g = gauss(A, n); if (g.rank < n) return { det: F(0), ...g };
+    let d = g.swaps % 2 ? F(-1) : F(1); g.pivots.forEach(p => { d = d.mul(p.val); });
+    return { det: d, ...g };
+  }
+  function mul(A0, B0) {
+    const A = M(A0), B = M(B0);
+    if (A[0].length !== B.length) throw new Error(`tamanhos incompatíveis: ${A.length}×${A[0].length} vezes ${B.length}×${B[0].length}`);
+    return A.map(r => B[0].map((_, j) => r.reduce((s, x, k) => s.add(x.mul(B[k][j])), F(0))));
+  }
+  const add = (A, B) => M(A).map((r, i) => r.map((x, j) => x.add(F(B[i][j]))));
+  const identity = n => Array.from({ length: n }, (_, i) => Array.from({ length: n }, (_, j) => F(i === j ? 1 : 0)));
+  function power(A, k) { let P = identity(A.length); for (let i = 0; i < k; i++) P = mul(P, A); return P; }
+  const transpose = A => M(A)[0].map((_, j) => M(A).map(r => r[j]));
+  const cost = (A, B) => A.length * A[0].length * B[0].length; // m·n·p
+  const api = { Fr, F, M, parseMatrix, fmt, gauss, rref, solve, nullspace, det, mul, add, identity, power, transpose, cost };
+  if (typeof module !== 'undefined') module.exports = api; else root.LA = api;
+})(this);
+
+</script>
+<script>
+const {Fr,F,parseMatrix,gauss,solve,det,mul,nullspace,power,cost,identity}=LA;
+const $=id=>document.getElementById(id);
+// ---------- render de matrizes ----------
+function matHTML(A,aug,hl){
+  const rows=A.map((r,i)=>'<tr>'+r.map((x,j)=>`<td class="${aug!=null&&j===aug?'bar':''} ${hl&&hl[0]===i&&hl[1]===j?'hl':''}">${String(x)}</td>`).join('')+'</tr>').join('');
+  return `<span class="mx"><table>${rows}</table></span>`;
+}
+function renderStatic(){document.querySelectorAll('.mx[data-m]').forEach(el=>{const A=el.dataset.m.split(';').map(r=>r.trim().split(/\s+/));const aug=el.dataset.aug!=null?+el.dataset.aug:null;el.outerHTML=matHTML(A,aug)})}
+function stepsHTML(st,aug,start){let h='';if(start)h+=`<div class="step"><span class="op">início</span>${matHTML(start,aug)}</div>`;st.forEach(s=>{h+=`<div class="step"><span class="op">${s.op}</span>${matHTML(s.A,aug)}</div>`});return h}
+const vec=v=>'('+v.map(String).join(', ')+')ᵀ';
+// ---------- navegação ----------
+const secs=[...document.querySelectorAll('section')];
+function done(k){return localStorage.getItem('avlc_done_'+k)==='1'}
+function buildNav(){const nav=$('nav');nav.innerHTML='';secs.forEach(s=>{const b=document.createElement('button');b.innerHTML=s.dataset.t+(done(s.id)?'<span class="ck">✓</span>':'');b.onclick=()=>show(s.id);if(s.classList.contains('on'))b.classList.add('on');nav.appendChild(b)})}
+function show(id){secs.forEach(s=>s.classList.toggle('on',s.id===id));localStorage.setItem('avlc_tab',id);buildNav();window.scrollTo(0,0)}
+document.querySelectorAll('.donebox').forEach(c=>{c.checked=done(c.dataset.k);c.onchange=()=>{localStorage.setItem('avlc_done_'+c.dataset.k,c.checked?'1':'0');buildNav()}});
+// ---------- SVG helpers ----------
+const NS='http://www.w3.org/2000/svg';
+function el(svg,tag,attrs,text){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;svg.appendChild(e);return e}
+function panel(svg,ox,oy,w,h,scale,title){ // devolve função de coordenadas
+  const cx=ox+w/2,cy=oy+h/2;const P=(x,y)=>[cx+x*scale,cy-y*scale];
+  el(svg,'rect',{x:ox,y:oy,width:w,height:h,fill:'#fff'});
+  const n=Math.floor(w/2/scale);
+  for(let i=-n;i<=n;i++){const [a]=P(i,0);el(svg,'line',{x1:a,y1:oy,x2:a,y2:oy+h,stroke:'#f0eee8'})}
+  const m=Math.floor(h/2/scale);
+  for(let i=-m;i<=m;i++){const [,b]=P(0,i);el(svg,'line',{x1:ox,y1:b,x2:ox+w,y2:b,stroke:'#f0eee8'})}
+  el(svg,'line',{x1:ox,y1:cy,x2:ox+w,y2:cy,stroke:'#999'});el(svg,'line',{x1:cx,y1:oy,x2:cx,y2:oy+h,stroke:'#999'});
+  if(title)el(svg,'text',{x:ox+8,y:oy+18,'font-size':14,'font-weight':600,fill:'#333'},title);
+  return {P,xmin:-w/2/scale,xmax:w/2/scale,ymin:-h/2/scale,ymax:h/2/scale};
+}
+function arrow(svg,P,x0,y0,x1,y1,color,label,dash){const [a,b]=P(x0,y0),[c,d]=P(x1,y1);el(svg,'line',{x1:a,y1:b,x2:c,y2:d,stroke:color,'stroke-width':2.5,'stroke-dasharray':dash||''});const ang=Math.atan2(d-b,c-a);const L=9;el(svg,'polygon',{points:`${c},${d} ${c-L*Math.cos(ang-0.4)},${d-L*Math.sin(ang-0.4)} ${c-L*Math.cos(ang+0.4)},${d-L*Math.sin(ang+0.4)}`,fill:color});if(label){const left=c<a-1;el(svg,'text',{x:left?c-6:c+5,y:d-5,'font-size':13,fill:color,'font-weight':600,'text-anchor':left?'end':'start'},label)}}
+function lineEq(svg,pan,a,b,c,color,label){ // a x + b y = c
+  const pts=[];const {xmin,xmax,ymin,ymax,P}=pan;
+  if(Math.abs(b)>1e-12){for(const x of [xmin,xmax])pts.push([x,(c-a*x)/b])}else if(Math.abs(a)>1e-12){for(const y of [ymin,ymax])pts.push([c/a,y])}else return;
+  const [p,q]=[P(...pts[0]),P(...pts[1])];el(svg,'line',{x1:p[0],y1:p[1],x2:q[0],y2:q[1],stroke:color,'stroke-width':2.5});
+  // rótulo perto da borda
+  const t=0.82;const lx=p[0]+(q[0]-p[0])*t,ly=p[1]+(q[1]-p[1])*t;el(svg,'text',{x:lx+4,y:ly-6,'font-size':13,fill:color,'font-weight':600},label);
+}
+function clip(svg,id,x,y,w,h){const d=el(svg,'defs',{});const c=document.createElementNS(NS,'clipPath');c.setAttribute('id',id);d.appendChild(c);const r=document.createElementNS(NS,'rect');r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',h);c.appendChild(r);const g=el(svg,'g',{'clip-path':`url(#${id})`});return g}
+// figura da geometria: linhas e colunas
+function geoFigure(svg,a,b,c,d,e,f){
+  svg.innerHTML='';const fmt=x=>Number.isInteger(x)?x:(+x.toFixed(2));
+  const g1=clip(svg,'c1'+svg.id,0,0,440,330);const L=panel(g1,0,0,440,330,30,'Imagem das linhas (retas em E²)');
+  lineEq(g1,L,a,b,c,'#b4232f',`${fmt(a)}x + ${fmt(b)}y = ${fmt(c)}`);lineEq(g1,L,d,e,f,'#2456a6',`${fmt(d)}x + ${fmt(e)}y = ${fmt(f)}`);
+  const s=solve([[a,b,c],[d,e,f]]);
+  if(s.tipo==='única'){const [x,y]=s.particular.map(t=>t.toNumber());const [px,py]=L.P(x,y);el(g1,'circle',{cx:px,cy:py,r:6,fill:'#1d7a46'});el(g1,'text',{x:px+8,y:py+18,'font-size':13,fill:'#1d7a46','font-weight':700},`(${s.particular.map(String).join(', ')})`)}
+  const g2=clip(svg,'c2'+svg.id,460,0,440,330);const C=panel(g2,460,0,440,330,30,'Imagem das colunas (vetores de ℝ²)');
+  arrow(g2,C.P,0,0,a,d,'#b4232f','col₁');arrow(g2,C.P,0,0,b,e,'#2456a6','col₂');arrow(g2,C.P,0,0,c,f,'#1d1d1f','b');
+  if(s.tipo==='única'){const [x,y]=s.particular.map(t=>t.toNumber());arrow(g2,C.P,0,0,x*a,x*d,'#e08a93','',"5 4");arrow(g2,C.P,x*a,x*d,x*a+y*b,x*d+y*e,'#8fb0e3','',"5 4");el(g2,'text',{x:470,y:318,'font-size':13,fill:'#333'},`${s.particular[0]}·col₁ + ${s.particular[1]}·col₂ = b (tracejado)`)}
+  return s;
+}
+// figura de transformação 2x2
+const Fshape=[[0.2,0.15],[0.35,0.15],[0.35,0.45],[0.6,0.45],[0.6,0.58],[0.35,0.58],[0.35,0.72],[0.7,0.72],[0.7,0.85],[0.2,0.85]];
+function tfFigure(svg,A,titleR){
+  svg.innerHTML='';const a=A.map(r=>r.map(x=>x.toNumber?x.toNumber():x));
+  const T=([x,y])=>[a[0][0]*x+a[0][1]*y,a[1][0]*x+a[1][1]*y];
+  const g1=clip(svg,'t1'+svg.id,0,0,440,300);const L=panel(g1,0,0,440,300,60,'Antes: quadrado unitário e a letra F');
+  const poly=(g,P,pts,fill,stroke)=>el(g,'polygon',{points:pts.map(p=>P(...p).join(',')).join(' '),fill,stroke,'stroke-width':1.5,'fill-opacity':0.35});
+  poly(g1,L.P,[[0,0],[1,0],[1,1],[0,1]],'#ccc','#888');poly(g1,L.P,Fshape,'#555','#333');arrow(g1,L.P,0,0,1,0,'#b4232f','e₁');arrow(g1,L.P,0,0,0,1,'#2456a6','e₂');
+  const dt=a[0][0]*a[1][1]-a[0][1]*a[1][0];const col=dt>1e-12?'#b4232f':dt<-1e-12?'#2456a6':'#888';
+  const g2=clip(svg,'t2'+svg.id,460,0,440,300);const R=panel(g2,460,0,440,300,45,titleR||'Depois: imagem por x ↦ Ax');
+  poly(g2,R.P,[[0,0],[1,0],[1,1],[0,1]].map(T),col,col);poly(g2,R.P,Fshape.map(T),'#555','#333');
+  arrow(g2,R.P,0,0,...T([1,0]),'#b4232f','A e₁ = col₁');arrow(g2,R.P,0,0,...T([0,1]),'#2456a6','A e₂ = col₂');
+  el(g2,'text',{x:470,y:290,'font-size':13,fill:col,'font-weight':700},`det = ${(+dt.toFixed(3))} → ${dt>1e-12?'mantém a orientação':dt<-1e-12?'inverte (F espelhado)':'achata: não inversível'} · área ${(+Math.abs(dt).toFixed(3))}`);
+}
+// ---------- simuladores ----------
+function geoRun(){const g=id=>Fr.parse($(id).value).toNumber();try{const s=geoFigure($('geoSimFig'),g('g_a'),g('g_b'),g('g_c'),g('g_d'),g('g_e'),g('g_f'));
+  $('g_out').innerHTML=s.tipo==='única'?`<b>Retas concorrentes → solução única</b> ${vec(s.particular)}`:s.tipo==='nenhuma'?'<b>Retas paralelas distintas → nenhuma solução</b> (as colunas são múltiplas e b está fora da reta delas)':'<b>Retas coincidentes → infinitas soluções</b>';}catch(e){$('g_out').innerHTML=`<span class="err">${e.message}</span>`}}
+function gaussRun(){try{const A=parseMatrix($('gs_in').value);const n=A[0].length-1;if(n<1)throw new Error('precisa de pelo menos uma coluna antes do lado direito');const g=gauss(A,n);const s=solve(A);
+  let h=stepsHTML(g.steps,n,A);if(!g.steps.length)h+='<p>Já estava escalonada.</p>';
+  h+=`<p>Pivôs nas colunas: ${g.pivots.map(p=>p.col+1).join(', ')||'nenhuma'}.</p>`;
+  if(s.tipo==='nenhuma')h+='<p class="big"><b>Nenhuma solução</b>: apareceu uma linha 0 = número ≠ 0.</p>';
+  else if(s.tipo==='única')h+=`<p class="big"><b>Solução única:</b> x = ${vec(s.particular)} (um ponto)</p>`;
+  else{const names=s.livres.map((f,i)=>['t','s','r','q'][i]);h+=`<p class="big"><b>Infinitas soluções</b>, livres: ${s.livres.map((f,i)=>'x'+(f+1)+' = '+names[i]).join(', ')}</p><p>x = ${vec(s.particular)} ${s.especiais.map((v,i)=>'+ '+names[i]+'·'+vec(v)).join(' ')} → ${['','uma reta','um plano'][s.livres.length]||s.livres.length+' variáveis livres'}</p>`}
+  $('gs_out').innerHTML=h}catch(e){$('gs_out').innerHTML=`<span class="err">${e.message}</span>`}}
+function prodRun(){try{const A=parseMatrix($('pm_a').value),B=parseMatrix($('pm_b').value);let h='';const sz=X=>X.length+'×'+X[0].length;
+  try{const AB=mul(A,B);h+=`<p>A (${sz(A)}) · B (${sz(B)}) = AB (${sz(AB)}) · custo ${A.length}·${A[0].length}·${B[0].length} = <b>${cost(A,B)}</b></p>${matHTML(AB)}`}catch(e){h+=`<p class="err">AB: ${e.message}</p>`}
+  try{const BA=mul(B,A);h+=`<p>B·A = (${sz(BA)}) · custo ${cost(B,A)}</p>${matHTML(BA)}`}catch(e){h+=`<p class="err">BA: ${e.message}</p>`}
+  $('pm_out').innerHTML=h}catch(e){$('pm_out').innerHTML=`<span class="err">${e.message}</span>`}}
+function powRun(){try{const A=parseMatrix($('pm_a').value);const k=Math.max(1,Math.min(8,parseInt($('pm_k').value)||2));if(A.length!==A[0].length)throw new Error('A precisa ser quadrada');let h='';let S=null;for(let i=1;i<=k;i++){const P=power(A,i);S=S?S.map((r,a)=>r.map((x,b)=>x.add(P[a][b]))):P;h+=`<div class="step"><span class="op">A^${i}: caminhos de ${i} seta(s)</span>${matHTML(P)}</div>`}h+=`<div class="step"><span class="op">A + … + A^${k}</span>${matHTML(S)}</div>`;$('pm_out').innerHTML=h}catch(e){$('pm_out').innerHTML=`<span class="err">${e.message}</span>`}}
+function detRun(){try{const A=parseMatrix($('dt_in').value);const r=det(A);let h=stepsHTML(r.steps,null,A);
+  h+=`<p>Trocas: ${r.swaps} · pivôs: ${r.pivots.map(p=>String(p.val)).join(', ')}${r.rank<A.length?' · <b>falta pivô</b>':''}</p><p class="big"><b>det = ${r.rank<A.length?'0':`(−1)^${r.swaps}·${r.pivots.map(p=>'('+p.val+')').join('·')} = `+r.det}</b> → ${r.det.isZero()?'não inversível':(r.det.sign()>0?'preserva':'inverte')+' a orientação; '+(A.length===2?'área':'volume')+' = '+String(r.det.sign()<0?r.det.neg():r.det)}</p>`;
+  $('dt_out').innerHTML=h;const fig=$('dtFig');if(A.length===2){fig.style.display='';tfFigure(fig,A)}else fig.style.display='none'}catch(e){$('dt_out').innerHTML=`<span class="err">${e.message}</span>`}}
+function tlSet(m){$('tl_m').value=m;tlDraw()}
+function tlDraw(){try{const A=parseMatrix($('tl_m').value);if(A.length!==2||A[0].length!==2)throw new Error('o desenho é para matriz 2×2');tfFigure($('tlSimFig'),A);$('tl_out').innerHTML=`T(e₁) = ${vec([A[0][0],A[1][0]])}, T(e₂) = ${vec([A[0][1],A[1][1]])} (as colunas)`}catch(e){$('tl_out').innerHTML=`<span class="err">${e.message}</span>`}}
+function tlKer(){try{const T=parseMatrix($('tk_t').value);let h=`<p>[T] é ${T.length}×${T[0].length}: T vai de ℝ${T[0].length} para ℝ${T.length}.</p>`;const ns=nullspace(T);
+  h+=ns.length?`<p><b>Base do núcleo:</b> {${ns.map(vec).join(', ')}} · dimensão ${ns.length}</p>`:'<p><b>Núcleo = {0}</b> (só o vetor zero)</p>';
+  const g=gauss(T.map(r=>r.concat([F(0)])),T[0].length);h+='<details><summary>ver o Gauss do núcleo</summary>'+stepsHTML(g.steps,T[0].length,T.map(r=>r.concat([F(0)])))+'</details>';
+  const st=$('tk_s').value.trim();if(st){const S=parseMatrix(st);try{const TS=mul(T,S);h+=`<p><b>[T∘S] = [T][S]</b> (${TS.length}×${TS[0].length}):</p>${matHTML(TS)}`}catch(e){h+=`<p class="err">T∘S: ${e.message}</p>`}}
+  $('tk_out').innerHTML=h}catch(e){$('tk_out').innerHTML=`<span class="err">${e.message}</span>`}}
+let tInt=null;function timer(){if(tInt){clearInterval(tInt);tInt=null;$('tbtn').textContent='▶ Reiniciar 100:00';return}let s=6000;$('tbtn').textContent='■ Parar';const f=()=>{const m=Math.floor(s/60),x=s%60;$('tshow').textContent=`${m}:${String(x).padStart(2,'0')}`;if(s--<=0){clearInterval(tInt);tInt=null;$('tshow').textContent='⏰ acabou o tempo!'}};f();tInt=setInterval(f,1000)}
+// ---------- vídeos ----------
+const VIDS=[{"mod":"0–1 · Base e Geometria","id":"hpjPKRoTvpw","title":"Álgebra Linear: vetores, produto escalar e hiperplanos | Aula 1","ch":"Prof. Pedro Manhães (o teu professor)","len":"33:30","star":1},{"mod":"0–1 · Base e Geometria","id":"2FwQ0Eg3skM","title":"Álgebra Linear: sistemas lineares e geometria das soluções | Aula 2","ch":"Prof. Pedro Manhães","len":"27:42","star":1,"note":"imagem das linhas e das colunas, 2D e 3D"},{"mod":"0–1 · Base e Geometria","id":"fNk_zzaMoSs","title":"Vetores | Cap. 1, Essência da álgebra linear","ch":"3Blue1Brown","len":"9:52","star":1,"note":"áudio PT-BR em ⚙ → Faixa de áudio"},{"mod":"0–1 · Base e Geometria","id":"k7RM-ot2NWY","title":"Combinações lineares, espaço gerado e vetores de base | Cap. 2","ch":"3Blue1Brown","len":"9:59","star":1,"note":"áudio PT-BR"},{"mod":"0–1 · Base e Geometria","id":"eBjvmr1p0GI","title":"Sistemas Lineares: como classificar e interpretar geometricamente?","ch":"Matemateca · Ester Velasquez","len":"24:27","note":"extra: os 3 casos (1, 0, ∞)"},{"mod":"2 · Gauss","id":"ykzwzP4jGTc","title":"Álgebra Linear: eliminação de Gauss e escalonamento | Aula 3","ch":"Prof. Pedro Manhães","len":"32:36","star":1},{"mod":"2 · Gauss","id":"B30afMBQ_u8","title":"Resolução de sistema pelo método de Gauss: escalonamento","ch":"Professor Valter Máximo","len":"8:33","note":"extra curto, mais um exemplo resolvido"},{"mod":"3 · Produtos","id":"ad6s25XAuUk","title":"Álgebra Linear: multiplicação de matrizes, transposta e blocos | Aula 4","ch":"Prof. Pedro Manhães","len":"36:52","star":1},{"mod":"3 · Produtos","id":"BoT-gQlqtlI","title":"Produto de matrizes como combinação linear de linhas ou de colunas","ch":"IGM TV","len":"11:24","star":1,"note":"os jeitos de ver AB que a MP4 cobrou"},{"mod":"3 · Produtos","id":"XkY2DOUCWMU","title":"Multiplicação de matrizes como composição | Cap. 4","ch":"3Blue1Brown","len":"10:04","note":"áudio PT-BR; serve também para o módulo 5"},{"mod":"3 · Produtos","id":"BIdTjnHFyXY","title":"Por que o produto de matrizes é tão estranho?","ch":"Principia Matemática","len":"12:54","note":"extra: intuição"},{"mod":"4 · Determinante","id":"Ip3X9LOh2dk","title":"O determinante | Cap. 6, Essência da álgebra linear","ch":"3Blue1Brown","len":"10:03","star":1,"note":"área/volume com sinal, áudio PT-BR"},{"mod":"4 · Determinante","id":"qEx6ssbq5C4","title":"Determinante por operações elementares (triangulação)","ch":"Monitoria de Álgebra Linear UFF","len":"4:36","star":1,"note":"regras troca/escalar/soma; ele também multiplica linha, e na prova tu não precisa"},{"mod":"4 · Determinante","id":"vcpMuFWm-5M","title":"Calculando determinantes por escalonamento","ch":"Professor João Gondim","len":"12:10","note":"extra; multiplica linha e compensa"},{"mod":"4 · Determinante","id":"g8v9IL7rCVU","title":"Determinante por escalonamento: passo a passo","ch":"Matemateca · Ester Velasquez","len":"18:15","note":"extra; multiplica linha e compensa"},{"mod":"4 · Determinante","id":"sYeFhguraVc","title":"Determinante: interpretação geométrica","ch":"Prof. Renan Lima","len":"12:24","note":"extra: área"},{"mod":"5 · Transformações lineares","id":"kYB8IZa5AuE","title":"Transformações lineares e matrizes | Cap. 3","ch":"3Blue1Brown","len":"10:59","star":1,"note":"o melhor para entender \"coluna = T(eⱼ)\", áudio PT-BR"},{"mod":"5 · Transformações lineares","id":"bSrtUqX_GHg","title":"O que é a matriz de uma transformação linear?!","ch":"Professor Julio Lombaldo","len":"8:10","star":1},{"mod":"5 · Transformações lineares","id":"YcBpXMS-m4k","title":"Núcleo de uma transformação linear: definição e exercícios resolvidos","ch":"Matemateca · Ester Velasquez","len":"19:49","star":1},{"mod":"5 · Transformações lineares","id":"DtSXrUOkTFk","title":"Composição de transformação linear (exercício)","ch":"Professor Aquino","len":"19:22","star":1,"note":"S∘T = aplica T primeiro, igual ao professor"},{"mod":"5 · Transformações lineares","id":"uLu9ZVG_7pE","title":"Matriz de transformação linear + exercícios resolvidos","ch":"Matemateca · Ester Velasquez","len":"18:09","note":"extra: inclui bases α, β quaisquer (aula 11)"},{"mod":"5 · Transformações lineares","id":"5vG52SAtjXQ","title":"Transformações lineares: projeção, reflexão, rotação, ampliação","ch":"Matemática Na Vida","len":"23:40","note":"extra: as matrizes geométricas"},{"mod":"5 · Transformações lineares","id":"o-W-oRx8UeE","title":"Como provar que é transformação linear?","ch":"Matemateca · Ester Velasquez","len":"17:14","note":"extra: teste da definição"}];
+function buildVids(){let h='';let cur='';VIDS.forEach(v=>{if(v.mod!==cur){cur=v.mod;h+=`<h3>${cur}</h3>`}h+=`<div class="vid"><span class="st">${v.star?'★':''}</span><div><a href="https://www.youtube.com/watch?v=${v.id}" target="_blank">${v.title}</a><small>${v.ch} · ${v.len}${v.note?' · '+v.note:''}</small></div></div>`});$('vidlist').innerHTML=h}
+// ---------- inicialização ----------
+renderStatic();buildVids();
+$('gaussEx').innerHTML=stepsHTML(gauss([[1,1,1,6],[2,3,1,11],[1,2,3,14]],3).steps,3,F?[[1,1,1,6],[2,3,1,11],[1,2,3,14]]:null);
+$('ee1q1').innerHTML=stepsHTML(gauss([[1,0,1,4],[-1,1,0,0],[0,1,1,4]],3).steps,3,[[1,0,1,4],[-1,1,0,0],[0,1,1,4]]);
+(function(){const A=[['0','1','1'],['2','1','0'],['2','2','t']];const steps=[{op:'L1 ↔ L2',A:[['2','1','0'],['0','1','1'],['2','2','t']]},{op:'L3 ← L3 − 1·L1',A:[['2','1','0'],['0','1','1'],['0','1','t']]},{op:'L3 ← L3 − 1·L2',A:[['2','1','0'],['0','1','1'],['0','0','t − 1']]}];$('ee2q4').innerHTML=stepsHTML(steps,null,A)})();
+geoFigure($('geoFig'),2,-1,0,-1,2,3);geoRun();
+tfFigure($('detFig'),[[F(2),F(1)],[F(1),F(2)]],'Depois: A = [2 1; 1 2], det = 3');
+tfFigure($('tlFig'),[[F(0),F(-1)],[F(1),F(0)]],'Rotação de 90°: [0 −1; 1 0]');tlDraw();gaussRun();detRun();tlKer();
+show(localStorage.getItem('avlc_tab')||'inicio');
+</script>
+</body>
+</html>
